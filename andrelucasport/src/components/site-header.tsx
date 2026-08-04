@@ -3,6 +3,7 @@
 import { GitFork, Menu, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = ["Início", "Sobre", "Experiência", "Projetos", "Skills", "Contato"];
 const anchor = (label: string) => `#${label.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()}`;
@@ -16,6 +17,7 @@ export function SiteHeader() {
           {links.map((link) => <a key={link} href={anchor(link)} className="text-sm text-zinc-400 transition hover:text-white">{link}</a>)}
         </div>
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <Button render={<a href="https://github.com/Andrelcs12" target="_blank" rel="noreferrer" />} variant="ghost" size="icon" aria-label="Abrir GitHub"><GitFork /></Button>
           <Button render={<a href="#contato" />} size="sm"><Send /> Conversar</Button>
         </div>

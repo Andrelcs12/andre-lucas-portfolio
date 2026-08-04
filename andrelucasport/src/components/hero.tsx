@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ArrowDownRight, GitFork, MapPin } from "lucide-react";
 import Aurora from "@/components/Aurora";
+import { AnimatedBackground } from "@/components/animated-background";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
@@ -17,7 +18,7 @@ export function Hero() {
   }, [reduceMotion]);
   return (
     <section ref={root} id="inicio" className="relative isolate overflow-hidden border-b border-white/5">
-      <div className="pointer-events-none absolute inset-0 -z-10 hidden opacity-35 sm:block"><Aurora colorStops={["#26116c", "#6d28d9", "#0e7490"]} amplitude={0.7} blend={0.45} speed={0.35} /></div>
+      <div className="pointer-events-none absolute inset-0 -z-10 hidden opacity-45 sm:block"><Aurora colorStops={["#09090b", "#6d28d9", "#18181b"]} amplitude={0.75} blend={0.45} speed={0.5} /></div><AnimatedBackground />
       <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl items-center px-5 py-24 sm:px-8">
         <div className="max-w-4xl">
           <motion.div data-hero-item initial={reduceMotion ? false : { opacity: 0 }} className="mb-7 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5 text-sm text-violet-200"><span className="size-2 rounded-full bg-emerald-400" />Disponível para oportunidades</motion.div>
